@@ -32,15 +32,6 @@
     el('stage-manifesto').classList.toggle('hidden', stage !== 'manifesto');
   }
 
-  document.querySelectorAll('.mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.guestMode = btn.dataset.mode;
-      document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      el('plus-one-field').classList.toggle('hidden', state.guestMode !== 'DUO_PAIR');
-    });
-  });
-
   el('tab-creator').addEventListener('click', () => switchTab('creator'));
   el('tab-wall').addEventListener('click', () => switchTab('wall'));
 
@@ -101,13 +92,12 @@
       return;
     }
     clearNameError();
-    const plusOneName = el('plus-one-input').value.trim();
     const res = await fetch('/api/quiz/start', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
         guest_name: guestName,
-        plus_one_name: plusOneName,
+        plus_one_name: '',
         guest_mode: state.guestMode,
         excluded_question_ids: state.seenQuestionIds,
       }),
@@ -216,7 +206,6 @@
 
   async function generateManifesto(seed) {
     const guestName = el('guest-name-input').value.trim();
-    const plusOneName = el('plus-one-input').value.trim();
     const answers = state.questions.map((q) => ({
       question_id: q.question_id,
       selected_option_id: state.answersByQid[q.question_id],
@@ -228,7 +217,7 @@
       body: JSON.stringify({
         session_id: state.sessionId,
         guest_name: guestName,
-        plus_one_name: plusOneName,
+        plus_one_name: '',
         guest_mode: state.guestMode,
         answers,
         remix_seed: seed,
@@ -338,7 +327,7 @@
 
   el('next-guest-btn').addEventListener('click', () => {
     el('guest-name-input').value = '';
-    el('plus-one-input').value = '';
+    clearNameError();
     showStage('checkin');
   });
 

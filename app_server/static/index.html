@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/styles.css?v=5" />
+    <link rel="stylesheet" href="/static/styles.css?v=6" />
   </head>
   <body data-theme="island">
     <div class="google-stripe" aria-hidden="true">
@@ -66,40 +66,10 @@
 
       <main id="creator-view">
         <section id="stage-checkin" class="card">
-          <h2>Who is playing?</h2>
+          <h2>Ready for your 2027 Plan?</h2>
           <p class="muted">
-            Every player gets 5 fresh questions with 3 fun choices each.
+            Playing solo or as a duo, everyone gets 5 fresh questions with 3 fun choices each.
           </p>
-
-          <div class="mode-grid" role="radiogroup" aria-label="Who is playing">
-            <button
-              type="button"
-              class="mode-btn selected"
-              data-mode="SOLO_HOST"
-              id="mode-solo"
-            >
-              <strong>Googler</strong>
-              <span>Just for me</span>
-            </button>
-            <button
-              type="button"
-              class="mode-btn"
-              data-mode="PLUS_ONE_VIP"
-              id="mode-plusone"
-            >
-              <strong>+1 VIP Guest</strong>
-              <span>Our special guest</span>
-            </button>
-            <button
-              type="button"
-              class="mode-btn"
-              data-mode="DUO_PAIR"
-              id="mode-duo"
-            >
-              <strong>Googler &amp; +1</strong>
-              <span>Together as a duo!</span>
-            </button>
-          </div>
 
           <div class="field-row">
             <label class="field">
@@ -107,7 +77,7 @@
               <input
                 id="guest-name-input"
                 type="text"
-                placeholder="e.g. Camille or Sunny Fox"
+                placeholder="e.g. Camille, Sunny Fox, or Alex &amp; Sam"
                 maxlength="80"
                 required
                 aria-required="true"
@@ -116,15 +86,6 @@
               <span id="name-error" class="field-error hidden" role="alert">
                 Please enter your first name or Avatar Name to start!
               </span>
-            </label>
-            <label id="plus-one-field" class="field hidden">
-              <span>+1 Guest Name</span>
-              <input
-                id="plus-one-input"
-                type="text"
-                placeholder="e.g. Julien"
-                maxlength="80"
-              />
             </label>
           </div>
 
@@ -243,6 +204,6 @@
         </div>
       </dialog>
     </div>
-    <script src="/static/app.js?v=5"></script>
+    <script src="/static/app.js?v=6"></script>
   </body>
 </html>
