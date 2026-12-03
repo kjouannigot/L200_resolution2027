@@ -44,8 +44,8 @@
   });
 
   const THEME_CAPTIONS = {
-    island: '☀️ Welcome to your Happy 2027 Island!',
-    balloons: '🎈 Rise High into a Bright, Happy 2027!',
+    island: '☀️ Dreaming of a Happy 2027 Island!',
+    balloons: '🎈 Ready to Rise High in 2027!',
   };
 
   function applyTheme(theme) {

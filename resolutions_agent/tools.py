@@ -362,14 +362,14 @@ def synthesize_personalized_2027_manifesto(
     ).digest()
     motto = archetype.mottos[(digest[0] + validated.remix_seed) % len(archetype.mottos)]
 
-    verb_step = "are jumping" if is_duo else "is jumping"
+    verb_step = "are stepping" if is_duo else "is stepping"
     forecast = (
-        f"{guest_header} {verb_step} into 2027 {twist_opt.forecast_hook}—ready for "
-        f"{quest_opt.forecast_hook} and {rhythm_opt.forecast_hook}. Add a gift for "
-        f"{social_opt.forecast_hook}, and 2027 kicks off {energy_opt.forecast_hook}!"
+        f"As 2026 wraps up, {guest_header} {verb_step} into 2027 {twist_opt.forecast_hook}—ready for "
+        f"{quest_opt.forecast_hook} and {rhythm_opt.forecast_hook}. With a gift for "
+        f"{social_opt.forecast_hook}, next year will kick off {energy_opt.forecast_hook}!"
     )
     if energy_note:
-        forecast += f' Your bonus 2027 twist: "{energy_note}"!'
+        forecast += f' Your 2027 bonus twist will be: "{energy_note}"!'
 
     def _with_twist(text: str, note: str, label: str) -> str:
         return f'{text} {label}: "{note}"!' if note else text
@@ -405,7 +405,7 @@ def synthesize_personalized_2027_manifesto(
             category="03 · Daily Joy Boost",
             title=rhythm_opt.resolution_title,
             personalized_story=_with_twist(
-                f"{rhythm_opt.resolution_pitch} Plus '{energy_opt.resolution_title}' all year!",
+                f"{rhythm_opt.resolution_pitch} Plus, '{energy_opt.resolution_title}' will carry you all through 2027!",
                 rhythm_note,
                 "Your daily twist",
             ),
@@ -448,9 +448,9 @@ def synthesize_personalized_2027_manifesto(
         anti_resolution_title=twist_opt.anti_title or "No More Autopilot Weeks",
         anti_resolution_body=_with_twist(
             twist_opt.anti_body
-            or "In 2027, joyless busywork is officially deprecated.",
+            or "In 2027, you will leave joyless busywork behind for good.",
             twist_note,
-            "Retired from 2026",
+            "Leaving in 2026",
         ),
         celebration_toast=(
             f"Raise a glass to {guest_header} — {twist_opt.toast_hook}, "
