@@ -20,16 +20,28 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 0% 0%, rgba(66, 133, 244, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 100% 0%, rgba(52, 168, 83, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 0% 100%, rgba(234, 67, 53, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 100% 100%, rgba(250, 123, 23, 0.14) 0%, transparent 45%);
+  background-color: #d9f1ff;
+  background-size: cover;
+  background-position: center bottom;
   background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--ink);
   line-height: 1.5;
+  transition: background-image 240ms ease;
+}
+
+body[data-theme='island'] {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 60%, rgba(250, 123, 23, 0.1) 100%),
+    url('/static/img/island-bg.jpg');
+}
+
+body[data-theme='balloons'] {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 65%, rgba(52, 168, 83, 0.1) 100%),
+    url('/static/img/balloons-bg.jpg');
 }
 
 .google-stripe {
@@ -66,13 +78,97 @@ body {
 .card,
 .poster-card,
 .projector-join-bar {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.91);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
   padding: 24px;
+  box-shadow: 0 12px 32px rgba(24, 49, 83, 0.12);
 }
 
 .hero-bar {
+  padding: 0;
+  overflow: hidden;
+}
+
+.scenic-banner {
+  position: relative;
+  min-height: 175px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  background-position: center 62%;
+  border-bottom: 3px solid var(--g-blue);
+}
+
+body[data-theme='island'] .scenic-banner {
+  background-image:
+    linear-gradient(180deg, rgba(16, 42, 67, 0.18) 0%, rgba(16, 42, 67, 0.04) 55%, rgba(16, 42, 67, 0.25) 100%),
+    url('/static/img/island-bg.jpg');
+  border-bottom-color: var(--g-orange);
+}
+
+body[data-theme='balloons'] .scenic-banner {
+  background-image:
+    linear-gradient(180deg, rgba(16, 42, 67, 0.16) 0%, rgba(16, 42, 67, 0.03) 55%, rgba(16, 42, 67, 0.22) 100%),
+    url('/static/img/balloons-bg.jpg');
+  border-bottom-color: var(--g-green);
+}
+
+.theme-switcher {
+  align-self: flex-end;
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.theme-pill {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.theme-pill:hover {
+  background: var(--g-blue-soft);
+}
+
+.theme-pill.active[data-theme-target='island'] {
+  background: var(--g-orange);
+  color: #ffffff;
+}
+
+.theme-pill.active[data-theme-target='balloons'] {
+  background: var(--g-blue);
+  color: #ffffff;
+}
+
+.scenic-caption {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hero-bar-body {
+  padding: 20px 24px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -433,15 +529,30 @@ progress {
   color: var(--g-green);
 }
 
+.req-star {
+  color: var(--g-red);
+}
+
+.field-error {
+  color: var(--g-red);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.field input.input-error {
+  border: 2px solid var(--g-red);
+  background: var(--g-red-soft);
+}
+
 .hidden {
   display: none;
 }
 
 .join-qr {
-  width: 96px;
-  height: 96px;
-  border-radius: 12px;
-  border: 2px solid var(--g-blue);
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  border: 3px solid var(--g-blue);
   background: #ffffff;
   padding: 4px;
 }
@@ -453,9 +564,18 @@ progress {
     grid-template-columns: 1fr;
   }
 
-  .hero-bar,
+  .scenic-banner {
+    min-height: 150px;
+    padding: 12px;
+  }
+
+  .hero-bar-body {
+    padding: 16px 18px;
+  }
+
   .card,
-  .poster-card {
+  .poster-card,
+  .projector-join-bar {
     padding: 18px;
   }
 

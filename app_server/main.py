@@ -76,7 +76,7 @@ class AgentChatRequest(BaseModel):
 class StartQuizApiRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    guest_name: str = Field(default="Social Guest", max_length=80)
+    guest_name: str = Field(..., min_length=1, max_length=80)
     plus_one_name: str = Field(default="", max_length=80)
     guest_mode: str = Field(default="SOLO_HOST")
     excluded_question_ids: list[str] = Field(default_factory=list)
@@ -110,6 +110,7 @@ class PublishWallApiRequest(BaseModel):
 
 
 @fastapi_app.get("/")
+@fastapi_app.get("/wall")
 async def serve_index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 

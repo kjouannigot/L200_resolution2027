@@ -52,8 +52,55 @@
     }
   });
 
+  const THEME_CAPTIONS = {
+    island: '☀️ Welcome to your Happy 2027 Island!',
+    balloons: '🎈 Rise High into a Bright, Happy 2027!',
+  };
+
+  function applyTheme(theme) {
+    const chosen = theme === 'balloons' ? 'balloons' : 'island';
+    document.body.dataset.theme = chosen;
+    document.querySelectorAll('.theme-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.themeTarget === chosen);
+    });
+    const captionEl = el('scenic-caption');
+    if (captionEl) {
+      captionEl.textContent = THEME_CAPTIONS[chosen];
+    }
+    try {
+      window.localStorage.setItem('resolutions_2027_theme', chosen);
+    } catch (_) {
+      // Ignore storage errors in private browsing
+    }
+  }
+
+  document.querySelectorAll('.theme-pill').forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeTarget));
+  });
+
+  function clearNameError() {
+    el('name-error').classList.add('hidden');
+    el('guest-name-input').classList.remove('input-error');
+  }
+
+  el('guest-name-input').addEventListener('input', clearNameError);
+  el('guest-name-input').addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      void startQuiz();
+    }
+  });
+
   async function startQuiz() {
-    const guestName = el('guest-name-input').value.trim() || 'Guest';
+    const nameInput = el('guest-name-input');
+    const guestName = nameInput.value.trim();
+    if (!guestName) {
+      el('name-error').classList.remove('hidden');
+      nameInput.classList.add('input-error');
+      nameInput.focus();
+      return;
+    }
+    clearNameError();
     const plusOneName = el('plus-one-input').value.trim();
     const res = await fetch('/api/quiz/start', {
       method: 'POST',
@@ -65,6 +112,12 @@
         excluded_question_ids: state.seenQuestionIds,
       }),
     });
+    if (!res.ok) {
+      el('name-error').classList.remove('hidden');
+      nameInput.classList.add('input-error');
+      nameInput.focus();
+      return;
+    }
     const data = await res.json();
     state.sessionId = data.session_id;
     state.questions = data.questions;
@@ -162,7 +215,7 @@
   });
 
   async function generateManifesto(seed) {
-    const guestName = el('guest-name-input').value.trim() || 'Guest';
+    const guestName = el('guest-name-input').value.trim();
     const plusOneName = el('plus-one-input').value.trim();
     const answers = state.questions.map((q) => ({
       question_id: q.question_id,
@@ -372,7 +425,19 @@
     void startQuiz();
   });
 
-  if (new URLSearchParams(window.location.search).get('view') === 'projector') {
+  const urlParams = new URLSearchParams(window.location.search);
+  let savedTheme = 'island';
+  try {
+    savedTheme = window.localStorage.getItem('resolutions_2027_theme') || 'island';
+  } catch (_) {
+    savedTheme = 'island';
+  }
+  applyTheme(urlParams.get('theme') || savedTheme);
+
+  if (
+    urlParams.get('view') === 'projector' ||
+    window.location.pathname === '/wall'
+  ) {
     switchTab('wall');
   }
 })();
