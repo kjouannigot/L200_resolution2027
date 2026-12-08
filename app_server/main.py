@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import asyncio
+import io
 import json
 from pathlib import Path
 from typing import Any
 
+import segno
 from fastapi import FastAPI
 from fastapi import HTTPException
+from fastapi import Query
+from fastapi import Request
 from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from google.genai import types
@@ -118,6 +123,31 @@ async def serve_index() -> FileResponse:
 @fastapi_app.get("/healthz")
 async def health_check() -> dict[str, str]:
     return {"status": "healthy", "app": adk_app.name}
+
+
+@fastapi_app.get("/api/qr.svg")
+async def generate_join_qr_svg(
+    request: Request,
+    url: str | None = Query(default=None, max_length=256),
+) -> Response:
+    """Generates a crisp, high-contrast scannable SVG QR code for the app URL."""
+    if url:
+        target = url.strip()
+        if not (target.startswith("http://") or target.startswith("https://")):
+            raise HTTPException(status_code=400, detail="URL must start with http:// or https://")
+    else:
+        scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
+        host = request.headers.get("x-forwarded-host", request.headers.get("host", "localhost:8080"))
+        target = f"{scheme}://{host}"
+
+    qr = segno.make(target, error="m")
+    buf = io.BytesIO()
+    qr.save(buf, kind="svg", scale=10, border=4, dark="#000000", light="#ffffff", xmldecl=False)
+    return Response(
+        content=buf.getvalue(),
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=300"},
+    )
 
 
 @fastapi_app.post("/api/quiz/start")

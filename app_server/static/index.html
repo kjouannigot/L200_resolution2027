@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/styles.css?v=7" />
+    <link rel="stylesheet" href="/static/styles.css?v=8" />
   </head>
   <body data-theme="island">
     <div class="google-stripe" aria-hidden="true">
@@ -169,26 +169,45 @@
 
       <section id="wall-view" class="wall-shell hidden">
         <div class="projector-join-bar">
-          <div>
+          <div class="projector-join-copy">
             <div class="live-pill">● LIVE SYNC ON</div>
-            <h2>Big Screen Wall — Answer on Your Phone!</h2>
+            <h2>Big Screen Wall — Scan &amp; Play on Your Phone!</h2>
             <p class="muted">
-              Open <strong id="join-url-label"></strong> on your phone, tap
+              Scan the QR code or open <strong id="join-url-label"></strong> on your phone, tap
               <strong>Show on Big Screen</strong>, and watch it pop up here live.
             </p>
+            <div class="projector-actions">
+              <div id="wall-stats" class="badge-blue"></div>
+              <button id="fullscreen-btn" class="secondary-btn" type="button">
+                ⛶ Fullscreen
+              </button>
+            </div>
           </div>
-          <div class="projector-actions">
-            <img id="join-qr-img" class="join-qr" alt="Scan to play on your phone" />
-            <div id="wall-stats" class="badge-blue"></div>
-            <button id="fullscreen-btn" class="secondary-btn" type="button">
-              ⛶ Fullscreen
-            </button>
-          </div>
+          <button
+            id="qr-zoom-trigger"
+            class="join-qr-card"
+            type="button"
+            title="Click to enlarge QR code"
+            aria-label="Enlarge QR code to scan from across the room"
+          >
+            <img id="join-qr-img" class="join-qr" alt="Scan to open 2027 Resolutions on your phone" />
+            <span class="join-qr-label">📱 Scan to Play! (Click to Zoom)</span>
+          </button>
         </div>
 
         <div id="spotlight-container"></div>
         <div id="wall-grid" class="wall-grid"></div>
       </section>
+
+      <!-- Full-Room Zoomable QR Code Dialog -->
+      <dialog id="qr-zoom-dialog" class="qr-zoom-modal">
+        <h2>Scan to Create Your 2027 Plan!</h2>
+        <img id="zoom-qr-img" class="join-qr-large" alt="Large scannable QR code" />
+        <p id="zoom-url-label" class="zoom-url-text"></p>
+        <button id="qr-zoom-close-btn" class="primary-btn" type="button">
+          Back to Big Screen Wall
+        </button>
+      </dialog>
 
       <!-- Human-in-the-Loop Confirmation Dialog -->
       <dialog id="hitl-dialog" class="hitl-modal">
@@ -204,6 +223,6 @@
         </div>
       </dialog>
     </div>
-    <script src="/static/app.js?v=7"></script>
+    <script src="/static/app.js?v=8"></script>
   </body>
 </html>

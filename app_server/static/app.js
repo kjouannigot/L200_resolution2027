@@ -390,10 +390,19 @@
   }
 
   function connectWallStream() {
+    const appUrl = window.location.origin;
+    const qrSrc = `/api/qr.svg?url=${encodeURIComponent(appUrl)}`;
     const qrImg = el('join-qr-img');
-    if (qrImg && !qrImg.src) {
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(window.location.origin)}`;
-      qrImg.onerror = () => qrImg.classList.add('hidden');
+    const zoomQrImg = el('zoom-qr-img');
+    const zoomUrlLabel = el('zoom-url-label');
+    if (qrImg && qrImg.getAttribute('src') !== qrSrc) {
+      qrImg.src = qrSrc;
+    }
+    if (zoomQrImg && zoomQrImg.getAttribute('src') !== qrSrc) {
+      zoomQrImg.src = qrSrc;
+    }
+    if (zoomUrlLabel) {
+      zoomUrlLabel.textContent = appUrl;
     }
     if (state.wallEventSource) {
       return;
@@ -409,6 +418,23 @@
     };
     state.wallEventSource = source;
   }
+
+  el('qr-zoom-trigger')?.addEventListener('click', () => {
+    const dialog = el('qr-zoom-dialog');
+    if (dialog && typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    }
+  });
+
+  el('qr-zoom-close-btn')?.addEventListener('click', () => {
+    el('qr-zoom-dialog')?.close();
+  });
+
+  el('qr-zoom-dialog')?.addEventListener('click', (ev) => {
+    if (ev.target === el('qr-zoom-dialog')) {
+      el('qr-zoom-dialog')?.close();
+    }
+  });
 
   el('deal-questions-btn').addEventListener('click', () => {
     void startQuiz();
